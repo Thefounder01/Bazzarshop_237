@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bazzarshop_237 — Boutique</title>
+
+  <!-- FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================
+       THEME COLORS (beige / noir / blanc + doré)
+       ============================ */
+    :root{
+      --beige-100: #f5eee0;   /* light background */
+      --beige-300: #e1d3b9;   /* card / soft */
+      --beige-500: #d9c3a3;   /* main warm beige */
+      --gold: #c49b3f;        /* accent */
+      --black: #0b0b0b;
+      --white: #ffffff;
+      --muted: #6b6b6b;
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(11,11,11,0.65);
+      --shadow: 0 12px 30px rgba(11,11,11,0.12);
+      --transition: 280ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    /* Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body{
+      font-family: 'Space Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--beige-100) 0%, #fbf8f3 100%);
+      color: var(--black);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    a { color: inherit; text-decoration:none; }
+
+    /* Container */
+    .container { max-width:1180px; margin:0 auto; padding:0 18px; }
+
+    /* NAVBAR */
+    header#navbar {
+      position: fixed;
+      top: 12px;
+      left: 0;
+      right: 0;
+      z-index: 1100;
+      display:flex;
+      justify-content:center;
+      pointer-events:none; /* container handles clicks */
+    }
+    .nav-inner {
+      pointer-events:auto;
+      width:100%;
+      max-width:1180px;
+      background: linear-gradient(180deg, rgba(11,11,11,0.72), rgba(11,11,11,0.62));
+      border-radius:14px;
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      box-shadow: 0 8px 30px rgba(11,11,11,0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(196,155,63,0.08);
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo-box{
+      width:48px; height:48px; border-radius:10px;
+      background: linear-gradient(135deg, #7a5f3c 0%, #a1834f 100%);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--white); font-weight:700;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25), inset 0 -6px 14px rgba(0,0,0,0.08);
+      font-size:16px;
+    }
+    .brand .title{
+      font-weight:700; letter-spacing:0.4px; color:var(--beige-100);
+      font-size:18px;
+      background: linear-gradient(90deg, #fff 0%, #f2eedd 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+
+    nav.desktop {
+      display:flex; gap:8px; align-items:center;
+    }
+    .nav-link {
+      padding:8px 12px; border-radius:8px; font-weight:600; color:rgba(255,255,255,0.9);
+      transition: var(--transition);
+      position:relative; overflow:hidden;
+      font-size:14px;
+    }
+    .nav-link::after{
+      content:""; position:absolute; left:50%; bottom:6px; transform:translateX(-50%); height:2px; width:0;
+      background: linear-gradient(90deg,var(--gold), #e6c86b);
+      transition: width 220ms ease;
+      border-radius:2px;
+    }
+    .nav-link:hover{ color:var(--beige-100); transform:translateY(-2px); }
+    .nav-link:hover::after{ width:70%; }
+    .nav-link.active{ color:var(--gold); }
+    .cta-btn{
+      background: linear-gradient(90deg, var(--black), #333);
+      color:var(--beige-100); padding:8px 14px; border-radius:10px; font-weight:700;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      border:1px solid rgba(196,155,63,0.12);
+    }
+
+    /* mobile menu button */
+    .mobile-toggle{ display:none; width:44px; height:44px; border-radius:10px; background:transparent; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.04); }
+
+    /* HERO */
+    .hero{
+      min-height:92vh;
+      display:flex;
+      align-items:center;
+      padding: 120px 0 48px; /* account for fixed navbar */
+    }
+    .hero .left{
+      flex:1; padding-right:24px;
+    }
+    .hero .right{
+      flex:1; display:flex; align-items:center; justify-content:center;
+    }
+    .eyebrow{ display:inline-block; padding:6px 10px; background:rgba(255,255,255,0.04); color:var(--beige-100); border-radius:999px; font-weight:700; font-size:13px; border:1px solid rgba(196,155,63,0.06); }
+    .hero h1{
+      font-size:48px; line-height:1.02; margin:14px 0; color:var(--black);
+    }
+    .hero p{ color:var(--muted); max-width: 620px; font-size:18px; margin-bottom:22px; }
+
+    .hero .actions{ display:flex; gap:12px; flex-wrap:wrap; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--beige-500), var(--gold));
+      color:var(--black); padding:12px 18px; border-radius:12px; font-weight:700;
+      box-shadow: 0 14px 30px rgba(11,11,11,0.12);
+      transition: var(--transition);
+    }
+    .btn-primary:hover{ transform: translateY(-4px); box-shadow: 0 20px 40px rgba(11,11,11,0.18); }
+
+    .btn-outline{
+      border:1px solid rgba(11,11,11,0.08); color:var(--black); padding:10px 16px; border-radius:10px; background:transparent;
+    }
+
+    /* HERO image card */
+    .promo-card{
+      width:420px; max-width:92%;
+      background:var(--white); border-radius:18px; padding:16px; box-shadow:var(--shadow);
+      display:flex; flex-direction:column; gap:10px; align-items:flex-start;
+    }
+    .promo-card img{ width:100%; border-radius:12px; display:block; }
+    .promo-meta{ display:flex; width:100%; justify-content:space-between; align-items:center; gap:10px; }
+    .promo-price{ font-weight:800; color:var(--black); font-size:20px; }
+
+    /* SECTIONS */
+    section { padding:80px 0; }
+    .section-title{ text-align:center; margin-bottom:28px; font-size:28px; color:var(--black); font-weight:700; }
+    .subtle{ color:var(--muted); text-align:center; margin-bottom:20px; max-width:860px; margin-left:auto; margin-right:auto; }
+
+    /* PRODUCTS GRID */
+    .grid{
+      display:grid;
+      gap:20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    }
+    .product {
+      background: linear-gradient(180deg, var(--beige-100), #fff);
+      border-radius:14px;
+      padding:14px;
+      box-shadow: 0 10px 26px rgba(11,11,11,0.06);
+      transition: transform 260ms ease, box-shadow 260ms ease;
+      display:flex; flex-direction:column; gap:10px;
+      border:1px solid rgba(11,11,11,0.03);
+    }
+    .product:hover{ transform: translateY(-8px); box-shadow: 0 20px 40px rgba(11,11,11,0.12); }
+    .product img{ width:100%; height:160px; object-fit:cover; border-radius:10px; }
+    .product h3{ font-size:18px; color:var(--black); margin-top:6px; }
+    .product p { color:var(--muted); font-size:14px; }
+    .product .row{ display:flex; justify-content:space-between; align-items:center; margin-top:auto; gap:8px; }
+    .price{ font-weight:800; color:var(--black); }
+    .buy{ background:var(--black); color:var(--beige-100); padding:8px 12px; border-radius:8px; font-weight:700; }
+
+    /* ABOUT */
+    .about-grid{ display:grid; gap:18px; grid-template-columns: 1fr 1fr; align-items:center; }
+    .about-card{ background:linear-gradient(180deg,#fff,#f7f3ea); padding:20px; border-radius:12px; box-shadow:var(--shadow); }
+
+    /* CONTACT */
+    .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+    .card-dark{
+      background: linear-gradient(180deg, rgba(11,11,11,0.8), rgba(11,11,11,0.72));
+      color:var(--white);
+      padding:18px; border-radius:12px; border:1px solid rgba(196,155,63,0.06);
+    }
+    .form input, .form textarea{
+      width:100%; padding:12px; border-radius:8px; border:1px solid rgba(11,11,11,0.06);
+      background:var(--beige-100); margin-bottom:12px;
+    }
+    .form textarea{ min-height:140px; resize:vertical; }
+
+    /* FOOTER */
+    footer{ padding:36px 0; text-align:center; color:var(--muted); border-top:1px solid rgba(11,11,11,0.04); margin-top:36px; }
+
+    /* MODAL QUICK VIEW */
+    .modal{
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.6);
+      z-index:1300; visibility:hidden; opacity:0; transition:opacity 220ms ease;
+    }
+    .modal.open{ visibility:visible; opacity:1; }
+    .modal-card{ width:92%; max-width:900px; background:var(--white); border-radius:12px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; }
+    .modal-card .left img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .modal-card .right{ padding:18px; display:flex; flex-direction:column; gap:12px; }
+    .close-btn{ background:transparent; border:none; font-weight:700; color:var(--muted); cursor:pointer; }
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{ flex-direction:column; gap:20px; padding-top:110px; }
+      .hero .left{ padding-right:0; text-align:center; }
+      .hero .right{ order:-1; }
+      .about-grid{ grid-template-columns: 1fr; }
+      .contact-grid{ grid-template-columns:1fr; }
+      .nav-inner{ padding:10px; }
+      .desktop-only{ display:none; }
+      .mobile-toggle{ display:flex; }
+    }
+    @media (max-width:520px){
+      .hero h1{ font-size:32px; }
+      .logo-box{ width:40px; height:40px; font-size:14px; }
+      .brand .title{ font-size:16px; }
+      .nav-link{ font-size:13px; padding:6px 8px; }
+      .modal-card{ grid-template-columns: 1fr; }
+    }
+
+    /* small entrance animations */
+    .section-hidden{ opacity:0; transform:translateY(18px); transition: opacity 500ms ease, transform 500ms ease; }
+    .section-visible{ opacity:1; transform:none; }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar" aria-label="Barre de navigation">
+    <div class="nav-inner container" role="navigation">
+      <div class="brand">
+        <div class="logo-box">BZ</div>
+        <div class="title">Bazzarshop_237</div>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="desktop">
+        <a class="nav-link" href="#accueil">Accueil</a>
+        <a class="nav-link" href="#produits">Produits</a>
+        <a class="nav-link" href="#apropos">À propos</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="cta-btn nav-link" href="https://wa.me/237671250995" target="_blank" rel="noreferrer">Commander (WhatsApp)</a>
+      </nav>
+
+      <!-- Mobile toggle -->
+      <button id="mobile-menu-button" class="mobile-toggle" aria-label="ouvrir le menu">
+        <!-- simple icon (three lines) -->
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <rect id="line1" x="0" y="0" width="20" height="2" rx="1" fill="#c6b08a"></rect>
+          <rect id="line2" x="0" y="6" width="20" height="2" rx="1" fill="#c6b08a"></rect>
+          <rect id="line3" x="0" y="12" width="20" height="2" rx="1" fill="#c6b08a"></rect>
+        </svg>
+      </button>
+    </div>
+
+    <!-- MOBILE MENU (hidden on desktop) -->
+    <div id="mobile-menu" style="max-height:0; overflow:hidden; transition:max-height 360ms ease; pointer-events:none;">
+      <div class="container" style="padding:14px 18px; pointer-events:auto;">
+        <a class="mobile-nav-link" href="#accueil" style="display:block;padding:10px 8px;border-radius:8px;">Accueil</a>
+        <a class="mobile-nav-link" href="#produits" style="display:block;padding:10px 8px;border-radius:8px;">Produits</a>
+        <a class="mobile-nav-link" href="#apropos" style="display:block;padding:10px 8px;border-radius:8px;">À propos</a>
+        <a class="mobile-nav-link" href="#contact" style="display:block;padding:10px 8px;border-radius:8px;">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="accueil" class="hero container section-hidden">
+      <div class="left">
+        <div class="eyebrow">Boutique à Yaoundé • Livraison rapide</div>
+        <h1>Les meilleurs produits tech <br> à portée de main</h1>
+        <p>Consoles, smartphones, lampes solaires, drones — sélectionnées et testées pour toi. Paiement à la livraison et support via WhatsApp.</p>
+        <div class="actions">
+          <a class="btn-primary" href="#produits">Voir la boutique</a>
+          <a class="btn-outline" href="https://wa.me/237671250995" target="_blank">Commander sur WhatsApp</a>
+        </div>
+        <div style="margin-top:18px; color:var(--muted); font-size:14px;">Livraison disponible à Yaoundé et environs — assistance 7j/7</div>
+      </div>
+
+      <div class="right">
+        <div class="promo-card">
+          <img src="https://images.unsplash.com/photo-1518444026039-6d1a8b6d6b26?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c3f4f4c3d1d0e6f0693a4b9b6d9f2a8" alt="Produit phare">
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-weight:700; color:var(--black);">Drone Pro X</div>
+              <div style="font-size:13px; color:var(--muted);">Caméra 4K • 30 min autonomie</div>
+            </div>
+            <div class="promo-price">35 000 F</div>
+          </div>
+          <div style="width:100%; display:flex; gap:8px; margin-top:8px;">
+            <a class="buy" href="https://wa.me/237671250995?text=Bonjour,+je+veux+commander+le+Drone+Pro+X" target="_blank">Commander</a>
+            <button class="btn-outline" id="quickview-hero" style="padding:8px 12px">Voir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="produits" class="section-hidden">
+      <div class="section-title">Nos produits phares</div>
+      <div class="subtle">Sélection de produits populaires, en stock. Clique sur "Commander" pour ouvrir WhatsApp et passer ta commande rapidement.</div>
+
+      <div class="container" style="margin-top:18px;">
+        <div class="grid">
+          <!-- Product 1 -->
+          <article class="product" data-name="Drone Pro X" data-price="35000" data-image="https://images.unsplash.com/photo-1518444026039-6d1a8b6d6b26?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c3f4f4c3d1d0e6f0693a4b9b6d9f2a8">
+            <img src="https://images.unsplash.com/photo-1518444026039-6d1a8b6d6b26?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c3f4f4c3d1d0e6f0693a4b9b6d9f2a8" alt="">
+            <h3>Drone Pro X</h3>
+            <p>Caméra 4K, stabilisation, 30 min d'autonomie — parfait pour photo aérienne.</p>
+            <div class="row">
+              <div class="price">35 000 F</div>
+              <div style="display:flex; gap:8px;">
+                <button class="buy" onclick="openWhatsApp(this)">Commander</button>
+                <button class="btn-outline" onclick="openQuickView(this)">Voir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product" data-name="Smartphone Z-Plus" data-price="120000" data-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6dd3e8f6b4f0b6f1a2a7f1a0b2c4a6f9">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6dd3e8f6b4f0b6f1a2a7f1a0b2c4a6f9" alt="">
+            <h3>Smartphone Z-Plus</h3>
+            <p>128GB, double SIM, batterie longue durée. Excellente qualité photo.</p>
+            <div class="row">
+              <div class="price">120 000 F</div>
+              <div style="display:flex; gap:8px;">
+                <button class="buy" onclick="openWhatsApp(this)">Commander</button>
+                <button class="btn-outline" onclick="openQuickView(this)">Voir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product" data-name="Lampe Solaire Extérieur" data-price="5000" data-image="https://images.unsplash.com/photo-1546088599-4136c6e3d7b8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=418c0f2a1a7f4a5d7a0c3f9f3b2d4b8f">
+            <img src="https://images.unsplash.com/photo-1546088599-4136c6e3d7b8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=418c0f2a1a7f4a5d7a0c3f9f3b2d4b8f" alt="">
+            <h3>Lampe Solaire Extérieur</h3>
+            <p>Étanche IP65, longue autonomie, installation facile — idéal pour jardin.</p>
+            <div class="row">
+              <div class="price">5 000 F</div>
+              <div style="display:flex; gap:8px;">
+                <button class="buy" onclick="openWhatsApp(this)">Commander</button>
+                <button class="btn-outline" onclick="openQuickView(this)">Voir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product" data-name="Casque Gamer" data-price="25 000" data-image="https://images.unsplash.com/photo-1516646255117-78e4b10b1f8a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c7d8b2f7b6a9b0c3d2a1b8c9f0e4d5a">
+            <img src="https://images.unsplash.com/photo-1516646255117-78e4b10b1f8a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c7d8b2f7b6a9b0c3d2a1b8c9f0e4d5a" alt="">
+            <h3>Casque Gamer</h3>
+            <p>Son surround, micro amovible, confort longue durée.</p>
+            <div class="row">
+              <div class="price">25 000 F</div>
+              <div style="display:flex; gap:8px;">
+                <button class="buy" onclick="openWhatsApp(this)">Commander</button>
+                <button class="btn-outline" onclick="openQuickView(this)">Voir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="product" data-name="Chargeur Rapide 30W" data-price="5 000" data-image="https://images.unsplash.com/photo-1580910051070-4d4b6973a6d0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=69c5b6a5f9a1e6d7c3f0e2b4a7e9c0d1">
+            <img src="https://images.unsplash.com/photo-1580910051070-4d4b6973a6d0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=69c5b6a5f9a1e6d7c3f0e2b4a7e9c0d1" alt="">
+            <h3>Chargeur Rapide 30W</h3>
+            <p>USB-C PD, charge sécurisée, compact.</p>
+            <div class="row">
+              <div class="price">5 000 F</div>
+              <div style="display:flex; gap:8px;">
+                <button class="buy" onclick="openWhatsApp(this)">Commander</button>
+                <button class="btn-outline" onclick="openQuickView(this)">Voir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="product" data-name="Lampe de Bureau LED" data-price="8 000" data-image="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b8f8a3d5e6b7c9d0a3f2e4b6c8d1f0b">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b8f8a3d5e6b7c9d0a3f2e4b6c8d1f0b" alt="">
+            <h3>Lampe de Bureau LED</h3>
+            <p>Intensité réglable, design moderne, économie d'énergie.</p>
+            <div class="row">
+              <div class="price">8 000 F</div>
+              <div style="display:flex; gap:8px;">
+                <button class="buy" onclick="openWhatsApp(this)">Commander</button>
+                <button class="btn-outline" onclick="openQuickView(this)">Voir</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- A PROPOS -->
+    <section id="apropos" class="section-hidden">
+      <div class="section-title">À propos de Bazzarshop_237</div>
+      <div class="subtle">Boutique située à Yaoundé. Nous sélectionnons des produits de qualité, garantissons la livraison et l'assistance. Notre but : simplicité, confiance et rapidité pour nos clients.</div>
+
+      <div class="container" style="margin-top:22px;">
+        <div class="about-grid">
+          <div class="about-card">
+            <h3 style="margin-bottom:10px;">Notre mission</h3>
+            <p style="color:var(--muted);">Proposer des produits tech accessibles, fiables et délivrés rapidement. Nous voulons que la technologie soit utile au quotidien sans complications.</p>
+            <ul style="margin-top:12px; color:var(--muted);">
+              <li>Produits testés</li>
+              <li>Support via WhatsApp</li>
+              <li>Livraison rapide à Yaoundé</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3 style="margin-bottom:10px;">Nos valeurs</h3>
+            <p style="color:var(--muted);">Transparence, réactivité et qualité. Nous voulons une relation simple et fiable avec chaque client.</p>
+            <div style="margin-top:12px;">
+              <strong style="color:var(--black);">Contact rapide :</strong>
+              <div style="color:var(--muted); margin-top:6px;">WhatsApp : <a href="https://wa.me/237671250995" target="_blank" style="color:var(--black); font-weight:700;">+237 6 71 25 09 95</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-hidden">
+      <div class="section-title">Contact & Commande</div>
+      <div class="subtle">Utilise le formulaire pour nous envoyer un message ou contacte-nous directement via WhatsApp pour commander rapidement.</div>
+
+      <div class="container" style="margin-top:20px;">
+        <div class="contact-grid">
+          <div class="card-dark">
+            <h3 style="margin-bottom:8px;">Infos</h3>
+            <p style="color:var(--muted); margin-bottom:12px;">Nous sommes basés à Yaoundé — livraison locale rapide. Retours et garanties selon le produit.</p>
+
+            <div style="margin-top:10px;">
+              <div style="font-weight:700; color:var(--white);">Adresse</div>
+              <div style="color:var(--muted);">Avenue Charles de Gaulle, Yaoundé</div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <div style="font-weight:700; color:var(--white);">WhatsApp</div>
+              <div><a href="https://wa.me/237671250995" target="_blank" style="color:var(--beige-100); font-weight:700;">+237 6 71 25 09 95</a></div>
+            </div>
+
+            <div style="margin-top:10px;">
+              <div style="font-weight:700; color:var(--white);">Instagram</div>
+              <div><a href="https://www.instagram.com/bazzarshop_237/" target="_blank" style="color:var(--beige-100); font-weight:700;">@bazzarshop_237</a></div>
+            </div>
+          </div>
+
+          <div class="card-dark">
+            <form class="form" id="contact-form">
+              <input type="text" id="name" placeholder="Ton nom" required />
+              <input type="email" id="email" placeholder="Ton email" required />
+              <input type="text" id="subject" placeholder="Sujet" />
+              <textarea id="message" placeholder="Ton message / détails de la commande" required></textarea>
+              <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn-primary" style="flex:1">Envoyer le message</button>
+                <a href="https://wa.me/237671250995" class="btn-outline" style="display:inline-flex;align-items:center;gap:8px;padding:10px 12px;">WhatsApp</a>
+              </div>
+              <div id="form-status" style="margin-top:10px;color:var(--beige-500);font-weight:700;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="logo-box" style="width:40px;height:40px;font-size:13px;">BZ</div>
+            <div style="font-weight:700;">Bazzarshop_237</div>
+          </div>
+          <div style="color:var(--muted);">© <span id="year"></span> Bazzarshop_237 — Tous droits réservés</div>
+          <div style="display:flex;gap:8px;">
+            <a href="#" style="color:var(--muted)">CGU</a>
+            <a href="#" style="color:var(--muted)">Politique</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL QUICKVIEW -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="left">
+        <img id="modal-image" src="" alt="Aperçu produit">
+      </div>
+      <div class="right">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 id="modal-title" style="margin:0"></h3>
+          <button class="close-btn" onclick="closeModal()">Fermer ✕</button>
+        </div>
+        <div id="modal-price" style="font-weight:800;color:var(--black);"></div>
+        <p id="modal-desc" style="color:var(--muted);"></p>
+        <div style="margin-top:auto; display:flex; gap:10px;">
+          <a id="modal-whatsapp" class="buy" href="#" target="_blank">Commander</a>
+          <button class="btn-outline" onclick="closeModal()">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Insert current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Query elements
+    const navbar = document.getElementById('navbar');
+    const mobileBtn = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const desktopLinks = document.querySelectorAll('.nav-link');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    const sections = document.querySelectorAll('section');
+    const products = document.querySelectorAll('.product');
+    const modal = document.getElementById('modal');
+
+    // Mobile toggle logic
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      if(open){
+        mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+        // animate icon -> simple rotation
+        mobileBtn.classList.add('active');
+      } else {
+        mobileMenu.style.maxHeight = '0';
+        mobileBtn.classList.remove('active');
+      }
+    });
+
+    // Close mobile menu on link click
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileMenu.style.maxHeight = '0';
+        mobileBtn.classList.remove('active');
+      });
+    });
+
+    // Scroll navbar style
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 40){
+        navbar.style.transform = 'translateY(0)';
+      }
+      highlightSectionOnScroll();
+    });
+
+    // Scroll to section smooth for desktop nav
+    desktopLinks.forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = a.getAttribute('href');
+        const target = document.querySelector(href);
+        if(target){
+          const offset = target.offsetTop - 70;
+          window.scrollTo({ top: offset, behavior:'smooth' });
+        }
+      });
+    });
+
+    // Highlight nav link based on scroll
+    function highlightSectionOnScroll(){
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if(window.scrollY >= top) current = sec.id;
+      });
+      desktopLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+      mobileLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+
+    // IntersectionObserver for reveal animations
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('section-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach(s => {
+      s.classList.add('section-hidden');
+      observer.observe(s);
+    });
+
+    // Quick view modal logic
+    function openQuickView(btn){
+      // find the .product parent
+      const product = btn.closest('.product');
+      if(!product) return;
+      const name = product.dataset.name || product.querySelector('h3')?.innerText || 'Produit';
+      const price = product.dataset.price || '';
+      const image = product.dataset.image || product.querySelector('img')?.src || '';
+      const desc = product.querySelector('p')?.innerText || '';
+
+      document.getElementById('modal-title').textContent = name;
+      document.getElementById('modal-price').textContent = price ? price + ' F' : '';
+      document.getElementById('modal-image').src = image;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-whatsapp').href = 'https://wa.me/237671250995?text=' + encodeURIComponent('Bonjour, je souhaite commander : ' + name + ' — Prix : ' + price + ' F');
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    // quickview hero button
+    document.getElementById('quickview-hero').addEventListener('click', (e) => {
+      const heroProduct = document.querySelector('.product');
+      if(heroProduct) openQuickView(heroProduct.querySelector('.btn-outline'));
+    });
+
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    // close modal on outside click or escape
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeModal();
+    });
+
+    // Open whatsapp from "Commander" buttons
+    function openWhatsApp(el){
+      const product = el.closest('.product');
+      if(!product) return;
+      const name = product.dataset.name || product.querySelector('h3')?.innerText || 'Produit';
+      const price = product.dataset.price || '';
+      const msg = encodeURIComponent('Bonjour, je souhaite commander : ' + name + ' — Prix : ' + price + ' F');
+      window.open('https://wa.me/237671250995?text=' + msg, '_blank');
+    }
+
+    // Contact form (basic local validation)
+    const contactForm = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ status.textContent = 'Merci de remplir tous les champs.'; status.style.color = '#f59e0b'; return; }
+      // For now we'll prepare a WhatsApp message with the form details (no backend)
+      const text = encodeURIComponent('Bonjour, je suis ' + name + ' (' + email + '). Message : ' + message);
+      window.open('https://wa.me/237671250995?text=' + text, '_blank');
+      status.textContent = 'Ouverture de WhatsApp...';
+      status.style.color = 'var(--beige-500)';
+    });
+
+    // init highlight
+    highlightSectionOnScroll();
+  </script>
+</body>
+</html>
